@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#f8fbfa">
+  <title>Nexo XML · Editor visual de documentos XML</title>
+  <meta name="description" content="Abre, edita y compara documentos XML desde el navegador. Revisa la estructura, trabaja en tablas y consulta los datos con XPath.">
+  <link rel="icon" href="./icon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="./inicio.css">
+</head>
+<body>
+ <header>
+   <div class="nombre"><img src="./icon.svg" alt="" width="42" height="42">Nexo XML</div>
+   <div class="local"><svg width="19" height="19" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2 3.5 5.5V11Q4 18 12 22Q20 18 20.5 11V5.5Z"/><path d="m8 11.5 3 3 5-6"/></svg>Edición local</div>
+ </header>
+ <main>
+   <div class="hero">
+    <section>
+      <div class="etiqueta">Editor visual de XML</div>
+      <h1>Explora tus datos.<br><em>Edita con precisión.</em></h1>
+      <p>Abre un documento XML y modifica sus valores en un árbol, una tabla o el código fuente. Comprueba la sintaxis y compara versiones antes de guardar.</p>
+      <a id="start" href="./editor.html">Comenzar a editar XML <svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></a>
+      <small>El archivo se procesa en tu navegador. No necesitas una cuenta.</small>
+    </section>
+    <figure aria-label="Ejemplo de un producto de inventario en XML y sus valores organizados en columnas">
+      <figcaption><span><svg width="17" height="19" viewBox="0 0 20 22" aria-hidden="true"><path d="M3 1h9l5 5v15H3ZM12 1v6h5M6 12h8M6 16h6"/></svg> inventario.xml</span><span>XML</span></figcaption>
+      <ol>
+        <li>&lt;inventario&gt;</li>
+        <li>  &lt;producto <i>id</i>=<b>"P01"</b>&gt;</li>
+        <li>    &lt;nombre&gt;<strong>Teclado</strong>&lt;/nombre&gt;</li>
+        <li class="activo">    &lt;stock&gt;<mark>12</mark>&lt;/stock&gt;</li>
+        <li>  &lt;/producto&gt;</li>
+        <li>&lt;/inventario&gt;</li>
+      </ol>
+      <div class="tabla">
+        <div class="tabla-titulo"><svg width="16" height="16" viewBox="0 0 20 20" aria-hidden="true"><rect x="1" y="2" width="18" height="16" rx="2"/><path d="M1 7H19M1 12H19M7 7V18M13 7V18"/></svg>Vista de tabla</div>
+        <table><thead><tr><th>@id</th><th>nombre</th><th>stock</th></tr></thead><tbody><tr><td>P01</td><td>Teclado</td><td>12</td></tr></tbody></table>
+      </div>
+    </figure>
+   </div>
+   <section class="pasos" aria-label="Cómo usar Nexo XML">
+      <div><span>01</span><h2>Abre el documento</h2><p>Elige un archivo, arrástralo al editor o pega el XML. También puedes cargar el ejemplo.</p></div>
+      <div><span>02</span><h2>Revisa y modifica</h2><p>Busca un nodo, edita sus valores o consulta los elementos que te interesan con XPath.</p></div>
+      <div><span>03</span><h2>Comprueba y guarda</h2><p>Verifica el XML y, si tienes un esquema XSD, valida los datos. Descarga una copia o copia el texto.</p></div>
+   </section>
+ </main>
+ <footer>Nexo XML <span>Versión 1.0</span></footer>
+</body>
+</html>

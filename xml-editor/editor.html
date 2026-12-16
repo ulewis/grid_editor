@@ -1,0 +1,332 @@
+<!doctype html>
+<html lang="es" class="light">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta name="theme-color" content="#f7f9fc" />
+    <meta name="description" content="Nexo XML — editor XML privado en el navegador." />
+    <link rel="icon" href="./icon.svg" type="image/svg+xml" />
+    <link rel="stylesheet" href="./styles.css" />
+    <title>Editor · Nexo XML</title>
+  </head>
+  <body>
+    <div class="app-shell">
+      <header class="topbar">
+        <div class="brand-wrap">
+          <img src="./icon.svg" alt="" width="36" height="36" />
+          <div>
+            <div class="brand">Nexo XML</div>
+            <div class="tagline">Editor visual de XML · 1.0</div>
+          </div>
+        </div>
+        <div class="toolbar">
+          <button class="btn" id="openBtn">Abrir XML</button>
+          <button class="btn" id="pasteBtn">Pegar XML</button>
+          <button class="btn btn-primary" id="saveBtn">Guardar XML</button>
+          <button class="btn" id="copyBtn">Copiar XML</button>
+          <span class="toolbar-sep"></span>
+          <button class="icon-btn" id="undoBtn" title="Deshacer">↶</button>
+          <button class="icon-btn" id="redoBtn" title="Rehacer">↷</button>
+          <button class="btn" id="validateBtn">✓ Comprobar XML</button>
+          <button class="icon-btn" id="themeBtn" title="Cambiar tema">◐</button>
+        </div>
+        <input id="fileInput" type="file" accept=".xml,.xsd,.svg,text/xml,application/xml" hidden />
+      </header>
+
+      <div class="privacy-strip">
+        <span class="privacy-dot"></span><b>Procesamiento local</b
+        ><span>El editor procesa el XML en este navegador.</span>
+        <span class="file-status" id="fileStatus">Sin documento abierto</span>
+      </div>
+
+      <div class="workspace">
+        <aside class="sidebar left-sidebar">
+          <div class="side-tabs">
+            <button class="side-tab active" data-side="outline">ÁRBOL</button>
+            <button class="side-tab" data-side="collections">COLECCIONES</button>
+          </div>
+          <section class="side-panel active" id="outlinePanel">
+            <div class="panel-hint">Selecciona un nodo para verlo en la estructura del documento.</div>
+            <div class="tree-view" id="treeView">
+              <div class="empty-mini">Abre un archivo XML.</div>
+            </div>
+          </section>
+          <section class="side-panel" id="collectionsPanel">
+            <div class="panel-hint">Elementos del mismo nivel que puedes editar en una tabla.</div>
+            <div class="table-list" id="tableList">
+              <div class="empty-mini">Sin documento abierto.</div>
+            </div>
+          </section>
+          <div class="sidebar-stats" id="sidebarStats">0 elementos · 0 atributos</div>
+        </aside>
+
+        <main class="main-pane">
+          <nav class="tabs">
+            <button class="tab active" data-view="structured">Estructura</button>
+            <button class="tab" data-view="table">Tabla</button>
+            <button class="tab" data-view="source">Código</button>
+            <button class="tab" data-view="xpath">XPath</button>
+            <button class="tab" data-view="xsd">XSD</button>
+            <button class="tab" data-view="diff">Comparar</button>
+          </nav>
+
+          <section class="view active" id="structuredView">
+            <div class="grid-toolbar">
+              <div>
+                <div class="grid-title">Estructura del XML</div>
+                <div class="grid-subtitle" id="structuredSubtitle">Abre un XML para empezar</div>
+              </div>
+              <div class="grid-actions">
+                <label class="search-wrap"
+                  >⌕ <input id="structuredSearch" placeholder="Buscar nodo o valor…"
+                /></label>
+                <button class="btn" id="expandAllBtn">Expandir todo</button>
+                <button class="btn" id="collapseAllBtn">Contraer todo</button>
+              </div>
+            </div>
+            <div class="empty-state" id="structuredEmpty">
+              <div class="empty-icon">&lt;/&gt;</div>
+              <h2>Abre un documento XML</h2>
+              <p>
+                Elige un archivo, arrástralo aquí o pega su contenido. Para practicar, carga el ejemplo
+                de inventario.
+              </p>
+              <div>
+                <button class="btn btn-primary" id="emptyOpenBtn">Abrir XML</button
+                ><button class="btn" id="emptyPasteBtn">Pegar XML</button
+                ><button class="btn" id="loadSampleBtn">Cargar ejemplo</button>
+              </div>
+            </div>
+            <div class="structured-scroll hidden" id="structuredScroll">
+              <div class="structured-canvas" id="structuredGrid"></div>
+            </div>
+          </section>
+
+          <section class="view" id="tableView">
+            <div class="grid-toolbar">
+              <div>
+                <div class="grid-title" id="gridTitle">Tabla de datos</div>
+                <div class="grid-subtitle" id="gridSubtitle">Elige una colección</div>
+              </div>
+              <div class="grid-actions">
+                <label class="search-wrap"
+                  >⌕ <input id="gridSearch" placeholder="Filtrar filas…"
+                /></label>
+                <button class="btn" id="addRowBtn">＋ Fila</button>
+                <button class="btn" id="duplicateRowBtn">Duplicar</button>
+                <button class="btn danger-ghost" id="deleteRowBtn">Eliminar</button>
+              </div>
+            </div>
+            <div class="table-mode-layout">
+              <div class="table-collection-bar" id="tableCollectionBar"></div>
+              <div class="grid-wrap" id="gridWrap"><table class="data-grid" id="dataGrid"></table></div>
+            </div>
+            <div class="grid-footer" id="gridFooter">
+              <span id="selectionStatus">0 filas</span>
+              <div class="pagination">
+                <button class="mini-btn" id="prevPageBtn" title="Página anterior">‹</button
+                ><span id="pageStatus">1 / 1</span
+                ><button class="mini-btn" id="nextPageBtn" title="Página siguiente">›</button
+                ><select id="pageSizeSelect">
+                  <option>50</option>
+                  <option selected>100</option>
+                  <option>250</option>
+                  <option>500</option>
+                </select>
+              </div>
+            </div>
+          </section>
+
+          <section class="view" id="sourceView">
+            <div class="view-toolbar">
+              <div>
+                <b>Código XML</b><span class="muted">Aplica los cambios antes de salir o guardar.</span>
+              </div>
+              <div>
+                <button class="btn" id="prettyBtn">Formatear</button>
+                <button class="btn" id="minifyBtn">Compactar</button>
+                <button class="btn btn-primary" id="applySourceBtn">Aplicar código</button>
+              </div>
+            </div>
+            <div class="editor-frame">
+              <pre class="line-numbers" id="lineNumbers">1</pre>
+              <textarea
+                class="code-editor"
+                id="sourceEditor"
+                wrap="off"
+                aria-label="Código XML"
+                spellcheck="false"
+                placeholder="Abre un documento XML…"
+              ></textarea>
+            </div>
+            <div class="message-bar" id="sourceMessage">El código corresponde al documento actual.</div>
+          </section>
+
+          <section class="view" id="xpathView">
+            <div class="feature-page">
+              <div class="feature-head">
+                <div>
+                  <h2>Consulta XPath</h2>
+                  <p>Escribe una expresión para consultar el documento actual.</p>
+                </div>
+                <span class="badge">Consulta local</span>
+              </div>
+              <div class="xpath-runner">
+                <input
+                  id="xpathInput"
+                  class="large-input mono"
+                  value="//*"
+                  placeholder="//producto/nombre"
+                /><button class="btn btn-primary" id="runXpathBtn">Ejecutar</button>
+              </div>
+              <div class="quick-chips">
+                <button class="chip" data-xpath="//*">Elementos</button
+                ><button class="chip" data-xpath="//@*">Atributos</button
+                ><button class="chip" data-xpath="count(//*)">Contar</button
+                ><button class="chip" data-xpath="//*[not(*)]">Nodos hoja</button>
+              </div>
+              <div class="result-summary" id="xpathSummary">Aún no se ha ejecutado una consulta.</div>
+              <div class="xpath-results" id="xpathResults">
+                <div class="empty-mini">Aquí aparecerán los resultados de la consulta.</div>
+              </div>
+            </div>
+          </section>
+
+          <section class="view" id="xsdView">
+            <div class="feature-page">
+              <div class="feature-head">
+                <div>
+                  <h2>Validación XSD</h2>
+                  <p>Abre o pega un esquema. El motor de validación se carga desde internet.</p>
+                </div>
+                <div>
+                  <span class="badge neutral" id="xsdStatus">Sin esquema</span>
+                  <span class="badge neutral" id="xsdCount">0 incidencias</span>
+                </div>
+              </div>
+              <div class="xsd-grid">
+                <div class="card">
+                  <div class="card-head">
+                    <b>Esquema</b><button class="btn" id="openXsdBtn">Abrir XSD</button>
+                  </div>
+                  <textarea
+                    class="code-editor standalone"
+                    id="xsdEditor"
+                    spellcheck="false"
+                    placeholder="Pega el esquema XSD aquí…"
+                  ></textarea>
+                </div>
+                <div class="card">
+                  <div class="card-head">
+                    <b>Resultados de validación</b
+                    ><button class="btn btn-primary" id="runXsdBtn">Validar</button>
+                  </div>
+                  <div class="validation-results" id="xsdResults">
+                    <div class="empty-mini">Carga un esquema para iniciar la validación.</div>
+                  </div>
+                </div>
+              </div>
+              <input id="xsdFileInput" type="file" accept=".xsd,.xml" hidden />
+            </div>
+          </section>
+
+          <section class="view" id="diffView">
+            <div class="feature-page">
+              <div class="feature-head">
+                <div>
+                  <h2>Comparación de XML</h2>
+                  <p>Compara el XML actual con otro archivo, línea por línea.</p>
+                </div>
+                <div>
+                  <button class="btn" id="openCompareBtn">Abrir segundo XML</button>
+                  <button class="btn btn-primary" id="runDiffBtn">Comparar</button>
+                </div>
+              </div>
+              <div class="result-summary" id="diffMeta">Elige el archivo que quieres comparar.</div>
+              <div class="diff-results" id="diffResults">
+                <div class="empty-mini">Aquí aparecerán las diferencias.</div>
+              </div>
+              <input id="compareFileInput" type="file" accept=".xml,text/xml,application/xml" hidden />
+            </div>
+          </section>
+        </main>
+
+        <aside class="sidebar inspector-sidebar">
+          <div class="sidebar-head"><b>INSPECTOR</b><span class="badge neutral">ACTIVO</span></div>
+          <div class="inspector-empty" id="inspectorEmpty">
+            Selecciona un nodo para ver o editar su contenido.
+          </div>
+          <div class="inspector hidden" id="inspector">
+            <div class="inspector-path" id="inspectorPath"></div>
+            <div class="inspector-section">
+              <div class="section-title">Elemento</div>
+              <label>Nombre<input id="nodeNameInput" /></label
+              ><label>Texto directo<textarea id="nodeTextInput" rows="4"></textarea></label
+              ><button class="btn btn-primary full" id="applyInspectorBtn">Aplicar cambios</button>
+            </div>
+            <div class="inspector-section">
+              <div class="row-between">
+                <div class="section-title">Atributos</div>
+                <button class="mini-btn" id="addAttributeBtn" title="Añadir atributo">＋</button>
+              </div>
+              <div id="attributeList"></div>
+            </div>
+            <div class="inspector-section">
+              <div class="section-title">Estructura</div>
+              <div class="stack-actions">
+                <button class="btn" id="addChildBtn">＋ Elemento hijo</button
+                ><button class="btn" id="duplicateNodeBtn">Duplicar nodo</button
+                ><button class="btn danger-ghost" id="deleteNodeBtn">Eliminar nodo</button>
+              </div>
+            </div>
+          </div>
+        </aside>
+      </div>
+
+      <footer class="statusbar">
+        <span id="statusLeft">Listo</span>
+        <div class="status-right">
+          <span class="status-pill ok" id="wellFormedStatus">Sin documento</span
+          ><span id="nodeCountStatus">0 elementos</span><span id="sizeStatus">0 B</span>
+        </div>
+      </footer>
+    </div>
+    <div class="drop-overlay hidden" id="dropOverlay">
+      <div class="drop-card">
+        <div class="drop-icon">⇩</div>
+        <b>Suelta el XML aquí</b><span>Procesamiento local en el navegador</span>
+      </div>
+    </div>
+    <div class="toast-host" id="toastHost" aria-live="polite"></div>
+    <dialog
+      class="paste-dialog"
+      id="pasteDialog"
+      aria-labelledby="pasteTitle"
+      aria-describedby="pasteHint"
+    >
+      <h2 id="pasteTitle">Pegar XML</h2>
+      <p id="pasteHint">
+        Pega el contenido de tu XML aquí. Acepta espacios, tabulaciones o XML en una sola línea y aplica
+        el formato habitual del editor.
+      </p>
+      <label for="pasteEditor">Contenido XML</label>
+      <textarea
+        class="code-editor"
+        id="pasteEditor"
+        spellcheck="false"
+        autocapitalize="off"
+        autocomplete="off"
+        wrap="off"
+        placeholder="&lt;root&gt;…&lt;/root&gt;"
+        aria-describedby="pasteMessage"
+        autofocus
+      ></textarea>
+      <div class="paste-message" id="pasteMessage" role="alert"></div>
+      <div class="paste-actions">
+        <button class="btn" id="cancelPasteBtn">Cancelar</button
+        ><button class="btn btn-primary" id="processPasteBtn">Procesar XML</button>
+      </div>
+    </dialog>
+    <script src="./app.js"></script>
+  </body>
+</html>
