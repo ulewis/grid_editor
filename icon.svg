@@ -1,1 +1,6 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#8bc0ff"/><stop offset="1" stop-color="#5d90ff"/></linearGradient></defs><rect width="512" height="512" rx="112" fill="#0f1420"/><rect x="82" y="82" width="348" height="348" rx="72" fill="url(#g)"/><path d="M330 193c-18-24-43-36-75-36-58 0-99 42-99 100 0 60 40 99 99 99 27 0 49-7 67-22v-49h-74v-57h136v137c-34 34-77 51-131 51-96 0-165-65-165-159 0-92 70-159 167-159 55 0 100 18 134 55z" fill="#07101f"/></svg>
+<svg width="48" height="48" viewBox="0 0 48 48" xmlns="http://www.w3.org/2000/svg">
+  <defs><linearGradient id="a" x2=".78" y2="1"><stop stop-color="#ff9347"/><stop offset="1" stop-color="#ec511d"/></linearGradient></defs>
+  <rect x="1" y="1" width="46" height="46" rx="14" fill="url(#a)" stroke="#dc561b" stroke-opacity=".28"/>
+  <path d="M14.5 16 7 24l7.5 8m19-16 7.5 8-7.5 8" fill="none" stroke="#fff" stroke-width="3.1" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M24 31.3C22.5 29.8 16.7 25.7 16.7 21.8 16.7 17.4 21.8 16.5 24 20 26.2 16.5 31.3 17.4 31.3 21.8 31.3 25.7 25.5 29.8 24 31.3Z" fill="#fff"/>
+</svg>

@@ -3,36 +3,36 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width,initial-scale=1" />
-  <meta name="theme-color" content="#f7f9fc" />
+  <meta name="theme-color" content="#fff7ee" />
   <meta name="description" content="Para mí Amor Ciara — editor XML privado en el navegador." />
-  <link rel="icon" href="./icon.svg" type="image/svg+xml" />
-  <link rel="stylesheet" href="./styles.css?v=11" />
+  <link rel="icon" href="./icon.svg?v=2" type="image/svg+xml" />
+  <link rel="stylesheet" href="./styles.css?v=12" />
   <title>Para mí Amor Ciara</title>
 </head>
 <body>
 <div class="app-shell">
   <header class="topbar">
     <div class="brand-wrap">
-      <div class="logo">X</div>
-      <div><div class="brand">Para mí Amor Ciara</div><div class="tagline">Tú puedes.</div></div>
+      <img class="logo" alt="" src="./icon.svg?v=2" width="43" height="43" />
+      <div><div class="brand">Para mí Amor <em>Ciara</em></div><div class="tagline">Tú puedes.</div></div>
     </div>
     <div class="toolbar">
-      <button class="btn" id="openBtn">Open XML</button>
-      <button class="btn" id="pasteBtn">Pegar XML</button>
-      <button class="btn btn-primary" id="saveBtn">Save XML</button>
-      <button class="btn" id="copyBtn">Copiar XML</button>
+      <button class="btn" id="openBtn"><svg class="glyph open-glyph" width="17" height="17" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M3 18V6a2 2 0 0 1 2-2h5l2.5 3H19a2 2 0 0 1 2 2v1M3 18c0 1 1 2 2 2h13a2 2 0 0 0 2-1.6l2-7.4H5.5z"/></svg>Open XML</button>
+      <button class="btn" id="pasteBtn"><svg class="glyph paste-glyph" width="17" height="17" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M8 5H5.5A1.5 1.5 0 0 0 4 6.5V19a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V6.5A1.5 1.5 0 0 0 18.5 5H16M9 3h6a1 1 0 0 1 1 1v3H8V4a1 1 0 0 1 1-1ZM8 12h8m-8 4h5"/></svg>Pegar XML</button>
+      <button class="btn btn-primary" id="saveBtn"><svg class="glyph save-glyph" width="17" height="17" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 3v12m-5-5 5 5 5-5M4 15v4a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-4"/></svg>Save XML</button>
+      <button class="btn" id="copyBtn"><svg class="glyph copy-glyph" width="17" height="17" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M9 8h10a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H9a2 2 0 0 1-2-2v-9a2 2 0 0 1 2-2ZM16 5V4a1 1 0 0 0-1-1H5a2 2 0 0 0-2 2v10a1 1 0 0 0 1 1"/></svg>Copiar XML</button>
       <span class="toolbar-sep"></span>
-      <button class="icon-btn" id="undoBtn" title="Undo">↶</button>
-      <button class="icon-btn" id="redoBtn" title="Redo">↷</button>
-      <button class="btn" id="validateBtn">✓ Check XML</button>
-      <button class="icon-btn" id="themeBtn" title="Toggle theme">◐</button>
+      <button class="icon-btn" id="undoBtn" aria-label="Undo" title="Undo"><svg class="glyph undo-glyph" width="17" height="17" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M9 5 4 10l5 5M4 10h10a6 6 0 0 1 6 6v2"/></svg></button>
+      <button class="icon-btn" id="redoBtn" aria-label="Redo" title="Redo"><svg class="glyph redo-glyph" width="17" height="17" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M15 5l5 5-5 5m5-5H10a6 6 0 0 0-6 6v2"/></svg></button>
+      <button class="btn" id="validateBtn" title="Check XML" aria-label="Check XML"><svg class="glyph check-glyph" width="17" height="17" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M21 12a9 9 0 1 1-18 0 9 9 0 1 1 18 0ZM8 12l3 3 5-6"/></svg>Check XML</button>
+      <button class="icon-btn" id="themeBtn" aria-label="Toggle theme" title="Toggle theme"><svg class="glyph moon-glyph" width="17" height="17" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M20.8 14A9.2 9.2 0 0 1 10 3.1 9.2 9.2 0 1 0 20.8 14Z"/></svg><svg class="glyph sun-glyph" width="17" height="17" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M17 12a5 5 0 1 1-10 0 5 5 0 0 1 10 0ZM12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/></svg></button>
     </div>
     <input id="fileInput" type="file" accept=".xml,.xsd,.svg,text/xml,application/xml" hidden />
   </header>
 
   <div class="privacy-strip">
-    <span class="privacy-dot"></span><b>Local-only processing</b><span>Your XML never leaves this browser.</span>
-    <span class="file-status" id="fileStatus">No document open</span>
+    <svg class="glyph lock-glyph" width="17" height="17" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4.5 10h15v11h-15zM8 10V7a4 4 0 0 1 8 0v3m-4 5v2"/></svg><b>Local-only processing</b><span>Your XML never leaves this browser.</span>
+    <div class="file-label"><svg class="glyph file-glyph" width="17" height="17" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 3h9l5 5v13H5ZM14 3v6h5M9 13h6m-6 4h4"/></svg><span class="file-status" id="fileStatus">No document open</span></div>
   </div>
 
   <div class="workspace">
@@ -43,23 +43,23 @@
       </div>
       <section class="side-panel active" id="outlinePanel">
         <div class="panel-hint">Document structure. Click a node to focus it in the structured grid.</div>
-        <div class="tree-view" id="treeView"><div class="empty-mini">Open an XML file.</div></div>
+        <div class="tree-view" id="treeView"><div class="empty-mini"><div class="soft-icon"><svg class="glyph structured-glyph" width="17" height="17" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M3 3h6v5H3zM6 8v10h6m-6-6h6m0-3h9v5h-9zm0 7h9v5h-9z"/></svg></div>Open an XML file.</div></div>
       </section>
       <section class="side-panel" id="collectionsPanel">
         <div class="panel-hint">Repeated sibling elements detected as table-ready collections.</div>
-        <div class="table-list" id="tableList"><div class="empty-mini">No document open.</div></div>
+        <div class="table-list" id="tableList"><div class="empty-mini"><div class="soft-icon"><svg class="glyph table-glyph" width="17" height="17" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 4h16a1 1 0 0 1 1 1v14a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V5a1 1 0 0 1 1-1ZM3 9h18M3 14h18M9 9v11"/></svg></div>No document open.</div></div>
       </section>
       <div class="sidebar-stats" id="sidebarStats">0 elements · 0 attributes</div>
     </aside>
 
     <main class="main-pane">
       <nav class="tabs">
-        <button class="tab active" data-view="structured">Structured</button>
-        <button class="tab" data-view="table">Table</button>
-        <button class="tab" data-view="source">Source</button>
-        <button class="tab" data-view="xpath">XPath</button>
-        <button class="tab" data-view="xsd">XSD</button>
-        <button class="tab" data-view="diff">Diff</button>
+        <button class="tab active" data-view="structured"><svg class="glyph structured-glyph" width="17" height="17" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M3 3h6v5H3zM6 8v10h6m-6-6h6m0-3h9v5h-9zm0 7h9v5h-9z"/></svg>Structured</button>
+        <button class="tab" data-view="table"><svg class="glyph table-glyph" width="17" height="17" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 4h16a1 1 0 0 1 1 1v14a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V5a1 1 0 0 1 1-1ZM3 9h18M3 14h18M9 9v11"/></svg>Table</button>
+        <button class="tab" data-view="source"><svg class="glyph source-glyph" width="17" height="17" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M7 7l-5 5 5 5m10-10 5 5-5 5M14 4l-4 16"/></svg>Source</button>
+        <button class="tab" data-view="xpath"><svg class="glyph xpath-glyph" width="17" height="17" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M3 7a3 3 0 1 0 6 0 3 3 0 1 0-6 0Zm12 10a3 3 0 1 0 6 0 3 3 0 1 0-6 0ZM9 7h8a2.5 2.5 0 0 1 0 5H7a2.5 2.5 0 0 0 0 5h8"/></svg>XPath</button>
+        <button class="tab" data-view="xsd"><svg class="glyph xsd-glyph" width="17" height="17" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 2 4 5v6c0 6 5 9 8 11 3-2 8-5 8-11V5ZM8.5 12l2.5 2.5L16 9"/></svg>XSD</button>
+        <button class="tab" data-view="diff"><svg class="glyph diff-glyph" width="17" height="17" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M3 8h16l-4-4M21 16H5l4 4M19 8l-4 4M5 16l4-4"/></svg>Diff</button>
       </nav>
 
       <section class="view active" id="structuredView">
@@ -69,16 +69,16 @@
             <div class="grid-subtitle" id="structuredSubtitle">Open XML to begin</div>
           </div>
           <div class="grid-actions">
-            <label class="search-wrap">⌕ <input id="structuredSearch" placeholder="Find node or value…" /></label>
-            <button class="btn" id="expandAllBtn">Expand all</button>
-            <button class="btn" id="collapseAllBtn">Collapse all</button>
+            <label class="search-wrap"><svg class="glyph search-glyph" width="17" height="17" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M17.5 10.5a7 7 0 1 1-14 0 7 7 0 1 1 14 0ZM16 16l5 5"/></svg><input id="structuredSearch" placeholder="Find node or value…" /></label>
+            <button class="btn" id="expandAllBtn"><svg class="glyph expand-glyph" width="17" height="17" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6 9l6-6 6 6M6 15l6 6 6-6"/></svg>Expand all</button>
+            <button class="btn" id="collapseAllBtn"><svg class="glyph collapse-glyph" width="17" height="17" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6 4l6 6 6-6M6 20l6-6 6 6"/></svg>Collapse all</button>
           </div>
         </div>
         <div class="empty-state" id="structuredEmpty">
-          <div class="empty-icon">&lt;/&gt;</div>
+          <img class="empty-icon" src="./folder.svg" alt="" width="252" height="173" />
           <h2>Open an XML document</h2>
           <p>Edit complex XML visually as nested blocks. Expand, collapse and change values without touching raw markup.</p>
-          <div><button class="btn btn-primary" id="emptyOpenBtn">Open XML</button><button class="btn" id="emptyPasteBtn">Pegar XML</button><button class="btn" id="loadSampleBtn">Load demo</button></div>
+          <div><button class="btn btn-primary" id="emptyOpenBtn"><svg class="glyph open-glyph" width="17" height="17" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M3 18V6a2 2 0 0 1 2-2h5l2.5 3H19a2 2 0 0 1 2 2v1M3 18c0 1 1 2 2 2h13a2 2 0 0 0 2-1.6l2-7.4H5.5z"/></svg>Open XML</button><button class="btn" id="emptyPasteBtn"><svg class="glyph paste-glyph" width="17" height="17" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M8 5H5.5A1.5 1.5 0 0 0 4 6.5V19a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V6.5A1.5 1.5 0 0 0 18.5 5H16M9 3h6a1 1 0 0 1 1 1v3H8V4a1 1 0 0 1 1-1ZM8 12h8m-8 4h5"/></svg>Pegar XML</button><button class="btn" id="loadSampleBtn"><svg class="glyph demo-glyph" width="17" height="17" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M8 3H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h3m8-18h3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-3M10 8l6 4-6 4z"/></svg>Load demo</button></div>
         </div>
         <div class="structured-scroll hidden" id="structuredScroll">
           <div class="structured-canvas" id="structuredGrid"></div>
@@ -89,10 +89,10 @@
         <div class="grid-toolbar">
           <div><div class="grid-title" id="gridTitle">Table Grid</div><div class="grid-subtitle" id="gridSubtitle">Choose a detected collection</div></div>
           <div class="grid-actions">
-            <label class="search-wrap">⌕ <input id="gridSearch" placeholder="Filter rows…" /></label>
-            <button class="btn" id="addRowBtn">＋ Row</button>
-            <button class="btn" id="duplicateRowBtn">Duplicate</button>
-            <button class="btn danger-ghost" id="deleteRowBtn">Delete</button>
+            <label class="search-wrap"><svg class="glyph search-glyph" width="17" height="17" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M17.5 10.5a7 7 0 1 1-14 0 7 7 0 1 1 14 0ZM16 16l5 5"/></svg><input id="gridSearch" placeholder="Filter rows…" /></label>
+            <button class="btn" id="addRowBtn"><svg class="glyph plus-glyph" width="17" height="17" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 5v14M5 12h14"/></svg>Row</button>
+            <button class="btn" id="duplicateRowBtn"><svg class="glyph copy-glyph" width="17" height="17" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M9 8h10a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H9a2 2 0 0 1-2-2v-9a2 2 0 0 1 2-2ZM16 5V4a1 1 0 0 0-1-1H5a2 2 0 0 0-2 2v10a1 1 0 0 0 1 1"/></svg>Duplicate</button>
+            <button class="btn danger-ghost" id="deleteRowBtn"><svg class="glyph delete-glyph" width="17" height="17" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M3 6h18M9 6V3h6v3M6 6l1 15h10l1-15m-8 4v7m4-7v7"/></svg>Delete</button>
           </div>
         </div>
         <div class="table-mode-layout">
@@ -111,7 +111,7 @@
       <section class="view" id="xpathView">
         <div class="feature-page">
           <div class="feature-head"><div><h2>XPath Console</h2><p>Query the live XML document directly in your browser.</p></div><span class="badge">Local query</span></div>
-          <div class="xpath-runner"><input id="xpathInput" class="large-input mono" value="//*" placeholder="//item/product/productId"/><button class="btn btn-primary" id="runXpathBtn">Run</button></div>
+          <div class="xpath-runner"><input id="xpathInput" class="large-input mono" value="//*" placeholder="//item/product/productId"/><button class="btn btn-primary" id="runXpathBtn"><svg class="glyph play-glyph" width="17" height="17" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6 4l13 8-13 8z"/></svg>Run</button></div>
           <div class="quick-chips"><button class="chip" data-xpath="//*">All elements</button><button class="chip" data-xpath="//@*">All attributes</button><button class="chip" data-xpath="count(//*)">Count</button><button class="chip" data-xpath="//*[not(*)]">Leaf nodes</button></div>
           <div class="result-summary" id="xpathSummary">No query run yet.</div>
           <div class="xpath-results" id="xpathResults"><div class="empty-mini">XPath results appear here.</div></div>
@@ -122,7 +122,7 @@
         <div class="feature-page">
           <div class="feature-head"><div><h2>XSD Validation</h2><p>Load an XSD and validate the active document locally.</p></div><div><span class="badge neutral" id="xsdStatus">Not loaded</span> <span class="badge neutral" id="xsdCount">0 issues</span></div></div>
           <div class="xsd-grid">
-            <div class="card"><div class="card-head"><b>Schema</b><button class="btn" id="openXsdBtn">Open XSD</button></div><textarea class="code-editor standalone" id="xsdEditor" spellcheck="false" placeholder="Paste XSD here…"></textarea></div>
+            <div class="card"><div class="card-head"><b>Schema</b><button class="btn" id="openXsdBtn"><svg class="glyph open-glyph" width="17" height="17" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M3 18V6a2 2 0 0 1 2-2h5l2.5 3H19a2 2 0 0 1 2 2v1M3 18c0 1 1 2 2 2h13a2 2 0 0 0 2-1.6l2-7.4H5.5z"/></svg>Open XSD</button></div><textarea class="code-editor standalone" id="xsdEditor" spellcheck="false" placeholder="Paste XSD here…"></textarea></div>
             <div class="card"><div class="card-head"><b>Validation results</b><button class="btn btn-primary" id="runXsdBtn">Validate</button></div><div class="validation-results" id="xsdResults"><div class="empty-mini">Load a schema to start validation.</div></div></div>
           </div>
           <input id="xsdFileInput" type="file" accept=".xsd,.xml" hidden />
@@ -131,7 +131,7 @@
 
       <section class="view" id="diffView">
         <div class="feature-page">
-          <div class="feature-head"><div><h2>XML Diff</h2><p>Compare the active XML against another document.</p></div><div><button class="btn" id="openCompareBtn">Open comparison XML</button> <button class="btn btn-primary" id="runDiffBtn">Compare</button></div></div>
+          <div class="feature-head"><div><h2>XML Diff</h2><p>Compare the active XML against another document.</p></div><div><button class="btn" id="openCompareBtn"><svg class="glyph open-glyph" width="17" height="17" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M3 18V6a2 2 0 0 1 2-2h5l2.5 3H19a2 2 0 0 1 2 2v1M3 18c0 1 1 2 2 2h13a2 2 0 0 0 2-1.6l2-7.4H5.5z"/></svg>Open comparison XML</button> <button class="btn btn-primary" id="runDiffBtn">Compare</button></div></div>
           <div class="result-summary" id="diffMeta">Choose a comparison XML.</div>
           <div class="diff-results" id="diffResults"><div class="empty-mini">Diff results appear here.</div></div>
           <input id="compareFileInput" type="file" accept=".xml,text/xml,application/xml" hidden />
@@ -140,13 +140,13 @@
     </main>
 
     <aside class="sidebar inspector-sidebar">
-      <div class="sidebar-head"><b>INSPECTOR</b><span class="badge neutral">LIVE</span></div>
-      <div class="inspector-empty" id="inspectorEmpty">Select a node to inspect and edit its structure.</div>
+      <div class="sidebar-head"><b><svg class="glyph inspector-glyph" width="17" height="17" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M19 4H5a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6a2 2 0 0 0-2-2ZM15 4v16M7 9h4m-4 4h2"/></svg>INSPECTOR</b><span class="badge neutral">LIVE</span></div>
+      <div class="inspector-empty" id="inspectorEmpty"><div class="soft-icon"><svg class="glyph cursor-glyph" width="17" height="17" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 4l15 6-6 3-3 6ZM13 13l7 7"/></svg></div>Select a node to inspect and edit its structure.</div>
       <div class="inspector hidden" id="inspector">
         <div class="inspector-path" id="inspectorPath"></div>
         <div class="inspector-section"><div class="section-title">Element</div><label>Name<input id="nodeNameInput" /></label><label>Direct text<textarea id="nodeTextInput" rows="4"></textarea></label><button class="btn btn-primary full" id="applyInspectorBtn">Apply changes</button></div>
         <div class="inspector-section"><div class="row-between"><div class="section-title">Attributes</div><button class="mini-btn" id="addAttributeBtn">＋</button></div><div id="attributeList"></div></div>
-        <div class="inspector-section"><div class="section-title">Structure</div><div class="stack-actions"><button class="btn" id="addChildBtn">＋ Child element</button><button class="btn" id="duplicateNodeBtn">Duplicate node</button><button class="btn danger-ghost" id="deleteNodeBtn">Delete node</button></div></div>
+        <div class="inspector-section"><div class="section-title">Structure</div><div class="stack-actions"><button class="btn" id="addChildBtn"><svg class="glyph plus-glyph" width="17" height="17" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 5v14M5 12h14"/></svg>Child element</button><button class="btn" id="duplicateNodeBtn"><svg class="glyph copy-glyph" width="17" height="17" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M9 8h10a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H9a2 2 0 0 1-2-2v-9a2 2 0 0 1 2-2ZM16 5V4a1 1 0 0 0-1-1H5a2 2 0 0 0-2 2v10a1 1 0 0 0 1 1"/></svg>Duplicate node</button><button class="btn danger-ghost" id="deleteNodeBtn"><svg class="glyph delete-glyph" width="17" height="17" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M3 6h18M9 6V3h6v3M6 6l1 15h10l1-15m-8 4v7m4-7v7"/></svg>Delete node</button></div></div>
       </div>
     </aside>
   </div>
@@ -156,7 +156,7 @@
 <div class="drop-overlay hidden" id="dropOverlay"><div class="drop-card"><div class="drop-icon">⇩</div><b>Drop XML here</b><span>Processed locally in your browser</span></div></div>
 <div class="toast-host" id="toastHost"></div>
 <dialog class="paste-dialog" id="pasteDialog" aria-labelledby="pasteTitle" aria-describedby="pasteHint">
-  <h2 id="pasteTitle">Pegar XML</h2>
+  <h2 id="pasteTitle"><svg class="glyph paste-glyph" width="17" height="17" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M8 5H5.5A1.5 1.5 0 0 0 4 6.5V19a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V6.5A1.5 1.5 0 0 0 18.5 5H16M9 3h6a1 1 0 0 1 1 1v3H8V4a1 1 0 0 1 1-1ZM8 12h8m-8 4h5"/></svg>Pegar XML</h2>
   <p id="pasteHint">Pega el contenido de tu XML aquí. Acepta espacios, tabulaciones o XML en una sola línea y aplica el formato habitual del editor.</p>
   <label for="pasteEditor">Contenido XML</label>
   <textarea class="code-editor" id="pasteEditor" spellcheck="false" autocapitalize="off" autocomplete="off" wrap="off" placeholder="&lt;root&gt;…&lt;/root&gt;" aria-describedby="pasteMessage" autofocus></textarea>
